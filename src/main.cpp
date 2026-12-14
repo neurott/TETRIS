@@ -28,11 +28,9 @@ int main() {
         game.HandleInput();
         
         if(!game.isGameOver){
-            //UpdateMusicStream(game.music);
-
+            UpdateMusicStream(game.music);
         }else{
-            //StopMusicStream(game.music);
-            
+            StopMusicStream(game.music);
         }
         
         if(EventTriggered(0.2)){
