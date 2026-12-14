@@ -97,19 +97,22 @@ void Game::HandleInput(){
     switch(keyPressed){
         case KEY_LEFT:
         case KEY_A:
-            MoveBlockLeft();
-            PlaySound(moveSound);
+            if(MoveBlockLeft()){
+                PlaySound(moveSound);
+            }
             break;
         case KEY_RIGHT:
         case KEY_D:
-            PlaySound(moveSound);
-            MoveBlockRight();
+            if(MoveBlockRight()){
+                PlaySound(moveSound);
+            }
             break;
         case KEY_DOWN:
         case KEY_S:
-            PlaySound(moveSound);
-            UpdateScore(0,1);
-            MoveBlockDown();
+            if(MoveBlockDown()){
+                PlaySound(moveSound);
+                UpdateScore(0,1);
+            }
             break;
         case KEY_UP:
         case KEY_W:
@@ -127,32 +130,39 @@ void Game::HandleInput(){
     
 }
 
-void Game::MoveBlockLeft(){
+bool Game::MoveBlockLeft(){
 
     if(!isGameOver){
         currentBlock.Move(0,-1);
         
         if(isBlockOutside() || !BlockFits()){
             currentBlock.Move(0,1);
+            return false;
         }
+        return true;
 
     }
+    return false;
     
 }
 
-void Game::MoveBlockRight(){
+bool Game::MoveBlockRight(){
 
     if(!isGameOver){
         currentBlock.Move(0, 1);
         
         if(isBlockOutside() || !BlockFits()){
             currentBlock.Move(0,-1);
+            return false;
         }
+        return true;
 
     }
+    return false;
     
 }
-void Game::MoveBlockDown(){
+
+bool Game::MoveBlockDown(){
 
     if(!isGameOver){
         currentBlock.Move(1, 0);
@@ -161,11 +171,13 @@ void Game::MoveBlockDown(){
             currentBlock.Move(-1,0);
             LockBlock();
             PlaySound(hardDropSound);
+            return false;
         }
-
+     
+        return true;
 
     }
-
+    return false;
 }
 
 void Game::HardDrop(){

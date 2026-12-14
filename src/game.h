@@ -10,8 +10,8 @@ class Game{
         ~Game(); 
         void Draw();
         void HandleInput();
-        void MoveBlockDown();
-        //void MoveBlockUp();
+        bool MoveBlockDown();
+        //bool MoveBlockUp();
         bool isGameOver;
         Music music;    
         //Music soundtrack;
@@ -19,8 +19,8 @@ class Game{
 
     private:
         std::mt19937 rng;
-        void MoveBlockLeft();
-        void MoveBlockRight();
+        bool MoveBlockLeft();
+        bool MoveBlockRight();
         std::vector<Block> GetAllBlocks();
         Grid grid;
         Block GetRandomBlock();
