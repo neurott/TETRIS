@@ -2,6 +2,7 @@
 #include "grid.h"
 #include "blocks.cpp"
 #include <vector>
+#include <random>
 
 class Game{
     public:
@@ -15,9 +16,9 @@ class Game{
         Music music;    
         //Music soundtrack;
         int score;
-        
 
     private:
+        std::mt19937 rng;
         void MoveBlockLeft();
         void MoveBlockRight();
         std::vector<Block> GetAllBlocks();
@@ -39,5 +40,4 @@ class Game{
         Sound moveSound;
         Sound gameOverSound;
 
-        
 };

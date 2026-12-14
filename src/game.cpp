@@ -2,6 +2,8 @@
 #include <random>
 
 Game::Game(){
+    std::random_device rd;
+    rng.seed(rd());
     grid = Grid();
     blocks = GetAllBlocks();
     currentBlock = GetRandomBlock();
@@ -39,12 +41,15 @@ Game::~Game(){
 Block Game::GetRandomBlock(){
 
     if(blocks.empty()){
-                blocks = GetAllBlocks();
+        blocks = GetAllBlocks();
     }
 
-    int randomIndex = rand() % blocks.size();
+    std::uniform_int_distribution<int> dist(0, blocks.size() - 1);
+    
+    int randomIndex = dist(rng);
 
     Block block = blocks[randomIndex];
+
     blocks.erase(blocks.begin() + randomIndex);
 
     return block;
