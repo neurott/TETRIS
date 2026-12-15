@@ -11,7 +11,7 @@ Game::Game(){
     isGameOver = false;
     score = 0;
     InitAudioDevice();
-    music = LoadMusicStream("Sounds/soundtrack.mp3");
+    music = LoadMusicStream("Sounds/tetrisrap.mp3");
     //soundtrack = LoadMusicStream("Sounds/soundtrack.mp3");
     //SetMusicVolume(soundtrack,0.2f);
     SetMusicVolume(music,0.2f);
@@ -24,7 +24,6 @@ Game::Game(){
 }
 
 Game::~Game(){
-
 
     UnloadSound(clearSound);
     UnloadSound(rotateSound);

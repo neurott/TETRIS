@@ -20,7 +20,7 @@ int main() {
     InitWindow(500,620,"Tetris"); 
     SetTargetFPS(60);
 
-    Game game = Game();
+    Game game;
     Font font = LoadFontEx("Font/monogram.ttf", 64, 0, 0);
 
     while (!WindowShouldClose()) {
