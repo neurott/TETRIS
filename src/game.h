@@ -4,6 +4,12 @@
 #include <vector>
 #include <random>
 
+enum class GameState {
+    Playing,
+    Paused,
+    GameOver
+};
+
 class Game{
     public:
         Game();
@@ -12,7 +18,7 @@ class Game{
         void HandleInput();
         bool MoveBlockDown();
         //bool MoveBlockUp();
-        bool isGameOver;
+        GameState state;
         Music music;    
         //Music soundtrack;
         int score;

@@ -27,7 +27,7 @@ int main() {
         
         game.HandleInput();
         
-        if(!game.isGameOver){
+        if(game.state == GameState::Playing){
             UpdateMusicStream(game.music);
         }else{
             StopMusicStream(game.music);
@@ -59,18 +59,14 @@ int main() {
             DrawRectangleRounded({320,215,170,180}, 0.3, 6, lightBlue);
             
             
-            
-            
             game.Draw();
-            if(game.isGameOver){
+            if(game.state == GameState::GameOver){
                 
                 DrawRectangle(0,0,500,620, Fade(BLACK, 0.75f));
                 Vector2 gameOverSize = MeasureTextEx(font, "GAME OVER", 38, 2);
                 DrawTextEx(font,"GAME OVER", {(500 -gameOverSize.x) / 2, (620 - gameOverSize.y) / 2},38,2, WHITE);
                 
             }
-
-            
 
 
         EndDrawing();

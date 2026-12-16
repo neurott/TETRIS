@@ -8,7 +8,7 @@ Game::Game(){
     blocks = GetAllBlocks();
     currentBlock = GetRandomBlock();
     nextBlock = GetRandomBlock();
-    isGameOver = false;
+    state = GameState::Playing;
     score = 0;
     InitAudioDevice();
     music = LoadMusicStream("Sounds/tetrisrap.mp3");
@@ -84,12 +84,21 @@ void Game::HandleInput(){
     
     int keyPressed = GetKeyPressed();
 
-    if((isGameOver && keyPressed != 0) || keyPressed == KEY_R){
-        isGameOver = false;      
+    if((state == GameState::GameOver && keyPressed != 0) || keyPressed == KEY_R){
+        state = GameState::Playing;      
         Reset();
         // despues del reset q reinicie la música
         SeekMusicStream(music, 0.0f);     
         PlayMusicStream(music);
+        return;
+    }
+
+    if(keyPressed == KEY_P){
+        if(state == GameState::Playing){
+            state = GameState::Paused;
+        }else if (state == GameState::Paused){
+            state = GameState::Playing;
+        }
         return;
     }
     
@@ -131,7 +140,7 @@ void Game::HandleInput(){
 
 bool Game::MoveBlockLeft(){
 
-    if(!isGameOver){
+    if(state == GameState::Playing){
         currentBlock.Move(0,-1);
         
         if(isBlockOutside() || !BlockFits()){
@@ -147,7 +156,7 @@ bool Game::MoveBlockLeft(){
 
 bool Game::MoveBlockRight(){
 
-    if(!isGameOver){
+    if(state == GameState::Playing){
         currentBlock.Move(0, 1);
         
         if(isBlockOutside() || !BlockFits()){
@@ -163,7 +172,7 @@ bool Game::MoveBlockRight(){
 
 bool Game::MoveBlockDown(){
 
-    if(!isGameOver){
+    if(state == GameState::Playing){
         currentBlock.Move(1, 0);
         
         if(isBlockOutside() || !BlockFits()){
@@ -197,7 +206,7 @@ void Game::HardDrop(){
 
 void Game::RotateBlock(){ 
 //quiero q el bloque O.id = 4 no rote
-    if(!isGameOver){
+    if(state == GameState::Playing){
         if(currentBlock.id == 4){
             return;
         }
@@ -231,10 +240,9 @@ void Game::LockBlock(){
         
     }
     currentBlock = nextBlock;
-    //si no encaja el bloque de ninguna manera gameove
-    //despues el gameover va en todos los métodos q permiten q se mueva el bloque
+
     if(!BlockFits()){
-        isGameOver = true;
+        state = GameState::GameOver;
         PlaySound(gameOverSound);
     }
     
@@ -277,23 +285,6 @@ void Game::UpdateScore(int linesCleared, int movedDownPoints){
         score += 100 + (linesCleared - 1) * 200; 
     }
 
-    score += movedDownPoints;    
-
-    //este swtich lo vi poco escalable, imagina elimino 4 líneas, tendría que crear otro case
-    // ni q fuera undertalelw
-    /*switch(linesCleared){
-        case 1:
-            score += 100;
-            break;
-        case 2:
-            score += 200;
-            break;
-        case 3:
-            score += 500;
-            break;
-        default:
-            break;
-    }*/
-
+    score += movedDownPoints;
 
 }
