@@ -29,7 +29,7 @@ int main() {
         
         if(game.state == GameState::Playing){
             UpdateMusicStream(game.music);
-        }else{
+        }else if (game.state == GameState::GameOver){
             StopMusicStream(game.music);
         }
         
@@ -65,6 +65,14 @@ int main() {
                 DrawRectangle(0,0,500,620, Fade(BLACK, 0.75f));
                 Vector2 gameOverSize = MeasureTextEx(font, "GAME OVER", 38, 2);
                 DrawTextEx(font,"GAME OVER", {(500 -gameOverSize.x) / 2, (620 - gameOverSize.y) / 2},38,2, WHITE);
+                
+            }
+
+            if(game.state == GameState::Paused){
+                
+                DrawRectangle(0,0,500,620, Fade(BLACK, 0.75f));
+                Vector2 pauseSize = MeasureTextEx(font, "PAUSED", 38, 2);
+                DrawTextEx(font,"PAUSED", {(500 -pauseSize.x) / 2, (620 - pauseSize.y) / 2},38,2, WHITE);
                 
             }
 

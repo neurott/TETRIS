@@ -96,8 +96,10 @@ void Game::HandleInput(){
     if(keyPressed == KEY_P){
         if(state == GameState::Playing){
             state = GameState::Paused;
+            PauseMusicStream(music);
         }else if (state == GameState::Paused){
             state = GameState::Playing;
+            ResumeMusicStream(music);
         }
         return;
     }
@@ -124,8 +126,11 @@ void Game::HandleInput(){
             break;
         case KEY_UP:
         case KEY_W:
-            PlaySound(rotateSound);
-            RotateBlock();
+            if(state == GameState::Playing){
+                PlaySound(rotateSound);
+                RotateBlock();
+            }
+                
             break;
         case KEY_SPACE:
         case KEY_F:
@@ -189,17 +194,20 @@ bool Game::MoveBlockDown(){
 }
 
 void Game::HardDrop(){
-    int distanceRecorrida = 0;
-    currentBlock.Move(1,0);
-    while(!isBlockOutside() && BlockFits()){
+
+    if(state == GameState::Playing){
+        int distanceRecorrida = 0;
         currentBlock.Move(1,0);
-        distanceRecorrida++;
+        while(!isBlockOutside() && BlockFits()){
+            currentBlock.Move(1,0);
+            distanceRecorrida++;
+        }
+        
+        currentBlock.Move(-1,0);
+        PlaySound(hardDropSound);
+        LockBlock();
+        UpdateScore(0, distanceRecorrida * 2);
     }
-    
-    currentBlock.Move(-1,0);
-    PlaySound(hardDropSound);
-    LockBlock();
-    UpdateScore(0, distanceRecorrida * 2);
 
 }
 
