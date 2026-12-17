@@ -48,6 +48,8 @@ Esto genera el ejecutable del juego (`game.exe` en Windows).
 - Flecha abajo: bajar más rápido
 - Flecha arriba: rotar
 - Barra espaciadora: hard drop
+- P: pausar / continuar
+- R: reiniciar
 
 ---
 
@@ -55,6 +57,8 @@ Esto genera el ejecutable del juego (`game.exe` en Windows).
 
 - [ ] Agregar un menú de opciones: música on/off, efectos de sonido on/off, volúmenes, temas visuales (varios), temas de interfaz y velocidad (fácil/media/difícil)
 - [ ] Puntaje más alto (high score)
-- [ ] Poder pausar el juego, con su menú de pausa (probablemente lo más difícil)
+- [x] Poder pausar el juego (al final no era lo más difícil, con un GameState salió)
+- [ ] Menú de pausa: agregar debajo de PAUSED un texto más chico tipo "Presiona P para continuar" y mostrar el puntaje actual
+- [ ] En el GAME OVER agregar un texto más chico tipo "Presiona cualquier tecla para reiniciar"
 - [ ] Aumentar la dificultad a partir de cierto puntaje
 ---
